@@ -1,0 +1,37 @@
+{
+  "name": "claude-nguon",
+  "displayName": "Claude Nguồn",
+  "description": "Nút trên thanh trạng thái để chuyển Claude Code giữa tài khoản claude.ai và API, kèm tải lại cửa sổ.",
+  "version": "0.2.0",
+  "publisher": "claude-nguon",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeNguon.menu",
+        "title": "Claude Nguồn: Mở menu"
+      },
+      {
+        "command": "claudeNguon.toggle",
+        "title": "Claude Nguồn: Chuyển nguồn (API ↔ Tài khoản)"
+      },
+      {
+        "command": "claudeNguon.reload",
+        "title": "Claude Nguồn: Tải lại cửa sổ"
+      },
+      {
+        "command": "claudeNguon.kiem",
+        "title": "Claude Nguồn: Kiểm cổng API"
+      }
+    ]
+  }
+}

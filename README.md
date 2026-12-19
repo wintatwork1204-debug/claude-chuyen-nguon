@@ -1,15 +1,16 @@
 # Claude Code: chuyển nhanh giữa tài khoản claude.ai và API, kèm trình duyệt cho chế độ API
 
-Bộ này gồm hai công cụ:
+Bộ này gồm ba phần:
 
 | Thư mục | Việc |
 |---|---|
 | [claude-nguon/](claude-nguon/) | Lệnh `claude-nguon api` / `claude-nguon tk`: đổi nguồn chạy Claude Code giữa API key và tài khoản claude.ai bằng một lệnh. Phiên cũ mở tiếp được ở nguồn mới. |
+| [claude-nguon-ext/](claude-nguon-ext/) | Extension IDE (VS Code, Antigravity, Cursor): nút **Claude: Tài khoản / Claude: API** trên thanh trạng thái, bấm là chuyển nguồn và tải lại cửa sổ, không cần gõ lệnh. |
 | [mcp-trinh-duyet/](mcp-trinh-duyet/) | Khi chạy bằng API key thì Claude in Chrome không dùng được. Công cụ này cho Claude điều khiển Chrome thật của bạn qua tiện ích Playwright Extension (Chrome Web Store). |
 
 ## Cài nhanh: nhờ Claude cài
 
-1. Cài trước: Claude Code, Python 3.9+, Node 20.3+, Google Chrome, git.
+1. Cài trước: Claude Code, Python 3.9+, Node 20.3+, Google Chrome, git, và IDE (VS Code, Antigravity hoặc Cursor) nếu muốn có nút bấm.
 2. Tải repo về một chỗ cố định (cấu hình trỏ vào đường dẫn này, về sau không dời):
    ```
    git clone https://github.com/wintatwork1204-debug/claude-chuyen-nguon.git ~/claude-chuyen-nguon
@@ -20,6 +21,8 @@ Bộ này gồm hai công cụ:
 Claude tự làm mọi bước. Claude chỉ dừng ở các việc bạn phải tự làm: điền key, bấm cài tiện ích Chrome, dán mã tiện ích.
 
 ## Dùng hằng ngày
+
+Trong IDE: bấm nút **Claude: Tài khoản** / **Claude: API** ở thanh trạng thái dưới cùng → chọn "Chuyển nguồn và tải lại". Không có IDE thì dùng lệnh:
 
 | Lệnh | Việc |
 |---|---|

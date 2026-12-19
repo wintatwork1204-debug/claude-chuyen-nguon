@@ -6,7 +6,7 @@ Luật trong lúc cài:
 - Không hỏi, không đọc, không in key hay mã tiện ích. Không dán chúng vào lệnh. Người tự điền vào file.
 - Không sửa `~/.claude/settings.json` bằng tay. Chỉ lệnh `claude-nguon` và lệnh `cai` của trinh-duyet được ghi file này.
 - Lệnh nào báo lỗi thì dừng, báo nguyên văn dòng lỗi cho người dùng, không tự đổi cách cài.
-- Chưa chuyển sang API cho tới bước A5. Cài lúc đang dùng tài khoản claude.ai.
+- Chưa chuyển sang API cho tới bước A6. Cài lúc đang dùng tài khoản claude.ai.
 
 ## Phần A: claude-nguon (chuyển nguồn)
 
@@ -16,7 +16,8 @@ Luật trong lúc cài:
 | A2 | Đặt lệnh và tạo file key mẫu | `python3 claude-nguon/claude_nguon.py cai` | In "Đã đặt lệnh"; có file `~/.claude/secrets/claude-cong-ty.env`. Nếu báo `~/.local/bin` chưa có trong PATH thì thêm dòng nó in ra vào `~/.bashrc` (hoặc `~/.zshrc`) |
 | A3 | Điền key | **DỪNG**: "Mở file ~/.claude/secrets/claude-cong-ty.env, điền ANTHROPIC_API_KEY (key của riêng bạn) và ANTHROPIC_BASE_URL (địa chỉ cổng API; dùng thẳng Anthropic thì để trống), lưu lại rồi báo xong." | Người báo xong |
 | A4 | Thử cổng | `claude-nguon kiem` | In "Cổng DÙNG ĐƯỢC" và danh sách model. Nếu tên model trên cổng khác `claude-pro`, `claude-balance`, `claude-fast` thì **DỪNG**: nhờ người sửa các dòng `MODEL_…` trong file key theo danh sách vừa in |
-| A5 | Báo cách dùng | Không chạy lệnh đổi nguồn thay người | Báo người: "Muốn chạy bằng API: `claude-nguon api`, rồi tải lại cửa sổ (IDE: Developer: Reload Window; terminal: thoát rồi `claude --resume`). Về tài khoản: `claude-nguon tk`." |
+| A5 | Cài extension nút bấm (nếu người dùng IDE) | Tìm lệnh CLI của IDE đang dùng: `code`, `antigravity`, `cursor`, hoặc `~/.local/share/antigravity-ide/bin/antigravity-ide`. Chạy `<lệnh> --install-extension claude-nguon-ext/claude-nguon-0.2.0.vsix`. Không thấy lệnh nào thì **DỪNG**: "Trong IDE bấm Ctrl+Shift+P → Extensions: Install from VSIX… → chọn file claude-nguon-ext/claude-nguon-0.2.0.vsix." | `<lệnh> --list-extensions` có `claude-nguon.claude-nguon`. Báo người: "Ctrl+Shift+P → Developer: Reload Window; nút Claude: Tài khoản hiện ở thanh trạng thái dưới cùng." |
+| A6 | Báo cách dùng | Không chạy lệnh đổi nguồn thay người | Báo người: "Muốn chạy bằng API: bấm nút Claude ở thanh trạng thái → Chuyển nguồn và tải lại. Không có IDE thì `claude-nguon api`, rồi tải lại cửa sổ (IDE: Developer: Reload Window; terminal: thoát rồi `claude --resume`). Về tài khoản: `claude-nguon tk`." |
 
 ## Phần B: mcp-trinh-duyet (trình duyệt khi chạy bằng API)
 
@@ -33,14 +34,15 @@ Bước 8 của file đó (key cho lệnh `chay`) chỉ làm khi người muốn
 | Kiểm | Lệnh | Đạt khi |
 |---|---|---|
 | Lệnh chuyển nguồn | `claude-nguon` | In nguồn hiện tại (tài khoản) |
+| Nút IDE | Nhìn thanh trạng thái sau khi Reload Window | Có nút Claude: Tài khoản |
 | MCP trình duyệt | `claude mcp list` | Có dòng `trinh-duyet` |
 | Tiện ích và mã | `node mcp-trinh-duyet/bin/trinh-duyet.mjs kiem` | `Tiện ích Chrome: có`, `Mã kết nối tiện ích: có` |
 | Test (tùy chọn) | `cd claude-nguon && python3 -m pytest -q` (cần pytest); `cd mcp-trinh-duyet && npm test` | Không lỗi |
 
-Báo người dùng: "Đã cài xong. Thử: chạy `claude-nguon api`, tải lại cửa sổ, rồi bảo Claude dùng trình duyệt mở example.com và cho biết tiêu đề trang. Muốn quay về tài khoản: `claude-nguon tk`."
+Báo người dùng: "Đã cài xong. Thử: bấm nút Claude ở thanh trạng thái → Chuyển nguồn và tải lại (hoặc chạy `claude-nguon api`), tải lại cửa sổ, rồi bảo Claude dùng trình duyệt mở example.com và cho biết tiêu đề trang. Muốn quay về tài khoản: `claude-nguon tk`."
 
 ## Gỡ cài đặt
 1. `claude-nguon tk` (về tài khoản trước khi xóa gì).
-2. `claude mcp remove -s user trinh-duyet`.
+2. `claude mcp remove -s user trinh-duyet`; gỡ extension: `<lệnh IDE> --uninstall-extension claude-nguon.claude-nguon`.
 3. Xóa `~/.local/bin/claude-nguon`, file `~/.claude/secrets/claude-cong-ty.env`, thư mục `~/.mcp-trinh-duyet` (nếu không cần nữa) và thư mục repo.
 4. Trong `~/.claude/CLAUDE.md`, xóa khối giữa hai dòng `<!-- trinh-duyet:bat-dau -->` và `<!-- trinh-duyet:het -->` nếu có.
