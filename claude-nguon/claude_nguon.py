@@ -12,7 +12,13 @@ S = os.environ.get('CLAUDE_NGUON_SETTINGS') or os.path.join(NHA, 'settings.json'
 F = os.environ.get('CLAUDE_NGUON_KEY') or os.path.join(NHA, 'secrets', 'claude-cong-ty.env')
 CHAN = os.environ.get('CLAUDE_NGUON_CHAN') or os.path.join(NHA, 'repo-ca-nhan.txt')
 TOI = os.path.realpath(__file__)
-HELPER = f'python3 "{TOI}" khoa-cho-cli'
+WIN = os.name == 'nt'
+def lenh_helper(win=WIN, py=sys.executable, toi=TOI):
+    """Windows: không có python3 chắc chắn, nên ghi đường dẫn đầy đủ của python.exe; dùng dấu / để Git Bash và cmd đều hiểu."""
+    if win: return f'"{py.replace(chr(92), "/")}" "{toi.replace(chr(92), "/")}" khoa-cho-cli'
+    return f'python3 "{toi}" khoa-cho-cli'
+HELPER = lenh_helper()
+LENH = os.path.join(NHA, 'claude-nguon-lenh.json')  # để extension IDE biết gọi python nào, file nào (cần trên Windows)
 # [1m]: báo CLI cửa sổ ngữ cảnh 1 triệu token. Model tên lạ mà thiếu hậu tố này thì CLI coi là 200 nghìn.
 MODEL = {'OPUS': 'claude-pro[1m]', 'FABLE': 'claude-pro[1m]', 'SONNET': 'claude-balance[1m]', 'HAIKU': 'claude-fast'}
 BIEN = {k: f'ANTHROPIC_DEFAULT_{k}_MODEL' for k in MODEL}
@@ -48,7 +54,7 @@ def file_mat(d):
     """File mà apiKeyHelper cần chạy nhưng không còn. Chỉ xét chương trình và script đứng ngay sau bash, python…, không đoán các tham số khác."""
     try: t = shlex.split(d.get('apiKeyHelper') or '')
     except ValueError: return ''
-    n = 2 if t and re.fullmatch(r'(ba|z|da)?sh|python[\d.]*|node', os.path.basename(t[0])) else 1
+    n = 2 if t and re.fullmatch(r'((ba|z|da)?sh|python[\d.]*|py|node)(\.exe)?', os.path.basename(t[0]).lower()) else 1
     for x in (os.path.expanduser(os.path.expandvars(x)) for x in t[:n]):
         if os.path.isabs(x) and not os.path.exists(x): return x
     return ''
@@ -90,8 +96,9 @@ def tat(d):
 def bi_chan(cwd):
     try: L = [l.split('#')[0].strip() for l in open(CHAN, encoding='utf-8')]
     except OSError: return False
-    c = os.path.realpath(cwd)
-    return any(c == r or c.startswith(r + os.sep) for r in (os.path.realpath(os.path.expanduser(x)) for x in L if x))
+    n = lambda x: os.path.normcase(os.path.realpath(x))
+    c = n(cwd)
+    return any(c == r or c.startswith(r + os.sep) for r in (n(os.path.expanduser(x)) for x in L if x))
 def khoa_cho_cli():
     """Claude Code tự gọi (apiKeyHelper). Luôn trả một chuỗi: thiếu key hay repo bị chặn thì trả chuỗi giả để cổng từ chối."""
     if sys.stdout.isatty(): print('Lệnh này chỉ dành cho Claude Code, không in key ra màn hình.', file=sys.stderr); return 4
@@ -103,14 +110,26 @@ def cai():
         os.makedirs(os.path.dirname(F), mode=0o700, exist_ok=True)
         with os.fdopen(os.open(F, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w', encoding='utf-8') as f: f.write(MAU)
         print('Đã tạo file key mẫu:', F)
-    L = os.path.join(os.path.expanduser('~'), '.local', 'bin', 'claude-nguon'); os.makedirs(os.path.dirname(L), exist_ok=True)
-    if os.path.lexists(L) and not os.path.islink(L): print('Đã có file khác ở', L, '- không ghi đè'); return 1
-    if os.path.islink(L): os.remove(L)
-    os.symlink(TOI, L); os.chmod(TOI, 0o755); print('Đã đặt lệnh:', L)
-    if os.path.dirname(L) not in os.environ.get('PATH', '').split(os.pathsep): print('Thư mục ~/.local/bin chưa có trong PATH: thêm vào ~/.bashrc hoặc ~/.zshrc dòng: export PATH="$HOME/.local/bin:$PATH"')
+    with open(LENH, 'w', encoding='utf-8') as f: json.dump({'python': sys.executable, 'script': TOI}, f, ensure_ascii=False, indent=2)
+    if WIN:
+        L = os.path.join(os.path.expanduser('~'), '.local', 'bin', 'claude-nguon.cmd'); os.makedirs(os.path.dirname(L), exist_ok=True)
+        with open(L, 'w', encoding='utf-8', newline='\r\n') as f: f.write(f'@echo off\n"{sys.executable}" "{TOI}" %*\n')
+        print('Đã đặt lệnh:', L)
+        if os.path.normcase(os.path.dirname(L)) not in [os.path.normcase(x) for x in os.environ.get('PATH', '').split(os.pathsep)]:
+            d = os.path.dirname(L); print(f'Thư mục {d} chưa có trong PATH. Thêm một lần bằng PowerShell:\n  [Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";{d}", "User")\nrồi đóng hẳn và mở lại terminal, IDE.')
+    else:
+        L = os.path.join(os.path.expanduser('~'), '.local', 'bin', 'claude-nguon'); os.makedirs(os.path.dirname(L), exist_ok=True)
+        if os.path.lexists(L) and not os.path.islink(L): print('Đã có file khác ở', L, '- không ghi đè'); return 1
+        if os.path.islink(L): os.remove(L)
+        os.symlink(TOI, L); os.chmod(TOI, 0o755); print('Đã đặt lệnh:', L)
+        if os.path.dirname(L) not in os.environ.get('PATH', '').split(os.pathsep): print('Thư mục ~/.local/bin chưa có trong PATH: thêm vào ~/.bashrc hoặc ~/.zshrc dòng: export PATH="$HOME/.local/bin:$PATH"')
     print('Tiếp theo: điền key và địa chỉ cổng vào file trên, rồi chạy: claude-nguon kiem'); return 0
 def main(a):
     lenh = a[0] if a else 'xem'
+    if lenh != 'khoa-cho-cli':  # cửa sổ lệnh Windows mặc định không phải UTF-8
+        for x in (sys.stdout, sys.stderr):
+            try: x.reconfigure(encoding='utf-8', errors='replace')
+            except Exception: pass
     if lenh == 'khoa-cho-cli': return khoa_cho_cli()
     if lenh == 'cai': return cai()
     if lenh not in ('xem', 'kiem', 'api', 'tk'): print(__doc__); return 2

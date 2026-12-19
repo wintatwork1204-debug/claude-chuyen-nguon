@@ -20,10 +20,21 @@ const motLan = (fn) => async (...a) => {
   try { return await fn(...a); } finally { ban = false; }
 };
 
+// Windows không chạy thẳng được file .py hay .cmd qua execFile: lấy python.exe và đường dẫn script do `claude-nguon cai` ghi.
+const LENH = path.join(os.homedir(), '.claude', 'claude-nguon-lenh.json');
+function lenhChay() {
+  if (process.platform !== 'win32') return fs.existsSync(BIN) ? { file: BIN, dau: [] } : null;
+  try {
+    const j = JSON.parse(fs.readFileSync(LENH, 'utf8'));
+    return fs.existsSync(j.python) && fs.existsSync(j.script) ? { file: j.python, dau: [j.script] } : null;
+  } catch { return null; }
+}
+
 function chay(args) {
   return new Promise((resolve) => {
-    if (!fs.existsSync(BIN)) { resolve({ ma: 127, ra: `Không thấy ${BIN}. Cài claude-nguon trước (xem CAI-DAT.md).` }); return; }
-    cp.execFile(BIN, args, { timeout: 60000 }, (err, stdout, stderr) => {
+    const l = lenhChay();
+    if (!l) { resolve({ ma: 127, ra: `Không thấy lệnh claude-nguon (${process.platform === 'win32' ? LENH : BIN}). Cài claude-nguon trước: python claude-nguon/claude_nguon.py cai` }); return; }
+    cp.execFile(l.file, [...l.dau, ...args], { timeout: 60000, windowsHide: true, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } }, (err, stdout, stderr) => {
       let ma = 0;
       let ra = `${stdout || ''}${stderr || ''}`.trim();
       if (err) {
@@ -75,7 +86,7 @@ async function chuyen(dich, taiLai) {
 async function doLai() {
   const truoc = (L.docHanMuc() || {}).claude;
   const ok = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: 'Đang đo lại hạn mức...' }, () => new Promise((xong) => {
-    cp.execFile('python3', [HAN_MUC, 'xem', '--do'], { timeout: 90000 }, (err) => xong(!err));
+    cp.execFile(process.platform === 'win32' ? 'python' : 'python3', [HAN_MUC, 'xem', '--do'], { timeout: 90000, windowsHide: true }, (err) => xong(!err));
   }));
   capNhat();
   const sau = (L.docHanMuc() || {}).claude;

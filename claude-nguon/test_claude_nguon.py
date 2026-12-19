@@ -66,3 +66,15 @@ def test_cai_tren_may_moi(tmp_path):
     assert f.stat().st_mode & 0o777 == 0o600 and (tmp_path / '.local/bin/claude-nguon').is_symlink()
     assert r('api').returncode == 1 and 'chưa có key' in r('kiem').stdout and not (tmp_path / '.claude/settings.json').exists()
     assert 'tài khoản' in subprocess.run([str(tmp_path / '.local/bin/claude-nguon')], env=e, capture_output=True, text=True).stdout
+def test_helper_windows():
+    import claude_nguon as c
+    h = c.lenh_helper(True, 'C:\\Users\\Nguyen Van A\\Python312\\python.exe', 'C:\\Users\\Nguyen Van A\\kit\\claude_nguon.py')
+    assert h == '"C:/Users/Nguyen Van A/Python312/python.exe" "C:/Users/Nguyen Van A/kit/claude_nguon.py" khoa-cho-cli' and c.la_api({'apiKeyHelper': h})
+def test_cai_windows_gia_lap(tmp_path, monkeypatch):
+    monkeypatch.setenv('HOME', str(tmp_path)); [monkeypatch.delenv(k, raising=False) for k in list(os.environ) if k.startswith('CLAUDE_NGUON')]
+    c = importlib.reload(importlib.import_module('claude_nguon')); monkeypatch.setattr(c, 'WIN', True)
+    assert c.main(['cai']) == 0
+    cmd = (tmp_path / '.local/bin/claude-nguon.cmd').read_bytes().decode()
+    assert cmd.startswith('@echo off\r\n') and c.TOI in cmd and cmd.rstrip().endswith('%*')
+    j = json.load(open(tmp_path / '.claude/claude-nguon-lenh.json')); assert j == {'python': sys.executable, 'script': c.TOI}
+    assert not (tmp_path / '.local/bin/claude-nguon').exists()

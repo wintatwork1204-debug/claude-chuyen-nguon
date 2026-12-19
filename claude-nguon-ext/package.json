@@ -2,7 +2,7 @@
   "name": "claude-nguon",
   "displayName": "Claude Nguồn",
   "description": "Nút trên thanh trạng thái để chuyển Claude Code giữa tài khoản claude.ai và API, kèm tải lại cửa sổ.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "claude-nguon",
   "engines": {
     "vscode": "^1.80.0"

@@ -7,16 +7,17 @@ Luật trong lúc cài:
 - Không sửa `~/.claude/settings.json` bằng tay. Chỉ lệnh `claude-nguon` và lệnh `cai` của trinh-duyet được ghi file này.
 - Lệnh nào báo lỗi thì dừng, báo nguyên văn dòng lỗi cho người dùng, không tự đổi cách cài.
 - Chưa chuyển sang API cho tới bước A6. Cài lúc đang dùng tài khoản claude.ai.
+- **Máy Windows**: đọc [WINDOWS.md](WINDOWS.md) trước. Mọi lệnh `python3` dưới đây thay bằng `python`; bước nào khác thì làm theo bảng trong WINDOWS.md mục 3.
 
 ## Phần A: claude-nguon (chuyển nguồn)
 
 | Bước | Việc | Lệnh | Đạt khi |
 |---|---|---|---|
-| A1 | Kiểm máy | `python3 --version`, `claude --version` | Python từ 3.9, có Claude Code |
-| A2 | Đặt lệnh và tạo file key mẫu | `python3 claude-nguon/claude_nguon.py cai` | In "Đã đặt lệnh"; có file `~/.claude/secrets/claude-cong-ty.env`. Nếu báo `~/.local/bin` chưa có trong PATH thì thêm dòng nó in ra vào `~/.bashrc` (hoặc `~/.zshrc`) |
+| A1 | Kiểm máy | `python3 --version` (Windows: `python --version`), `claude --version` | Python từ 3.9, có Claude Code |
+| A2 | Đặt lệnh và tạo file key mẫu | `python3 claude-nguon/claude_nguon.py cai` (Windows: `python claude-nguon/claude_nguon.py cai`) | In "Đã đặt lệnh"; có file `~/.claude/secrets/claude-cong-ty.env`. Nếu báo `~/.local/bin` chưa có trong PATH thì thêm dòng nó in ra vào `~/.bashrc` (hoặc `~/.zshrc`); Windows: chạy dòng PowerShell nó in ra, rồi mở lại terminal và IDE |
 | A3 | Điền key | **DỪNG**: "Mở file ~/.claude/secrets/claude-cong-ty.env, điền ANTHROPIC_API_KEY (key của riêng bạn) và ANTHROPIC_BASE_URL (địa chỉ cổng API; dùng thẳng Anthropic thì để trống), lưu lại rồi báo xong." | Người báo xong |
 | A4 | Thử cổng | `claude-nguon kiem` | In "Cổng DÙNG ĐƯỢC" và danh sách model. Nếu tên model trên cổng khác `claude-pro`, `claude-balance`, `claude-fast` thì **DỪNG**: nhờ người sửa các dòng `MODEL_…` trong file key theo danh sách vừa in |
-| A5 | Cài extension nút bấm (nếu người dùng IDE) | Tìm lệnh CLI của IDE đang dùng: `code`, `antigravity`, `cursor`, hoặc `~/.local/share/antigravity-ide/bin/antigravity-ide`. Chạy `<lệnh> --install-extension claude-nguon-ext/claude-nguon-0.2.0.vsix`. Không thấy lệnh nào thì **DỪNG**: "Trong IDE bấm Ctrl+Shift+P → Extensions: Install from VSIX… → chọn file claude-nguon-ext/claude-nguon-0.2.0.vsix." | `<lệnh> --list-extensions` có `claude-nguon.claude-nguon`. Báo người: "Ctrl+Shift+P → Developer: Reload Window; nút Claude: Tài khoản hiện ở thanh trạng thái dưới cùng." |
+| A5 | Cài extension nút bấm (nếu người dùng IDE) | Tìm lệnh CLI của IDE đang dùng: `code`, `antigravity`, `cursor`, hoặc `~/.local/share/antigravity-ide/bin/antigravity-ide`. Chạy `<lệnh> --install-extension claude-nguon-ext/claude-nguon-0.2.1.vsix`. Không thấy lệnh nào thì **DỪNG**: "Trong IDE bấm Ctrl+Shift+P → Extensions: Install from VSIX… → chọn file claude-nguon-ext/claude-nguon-0.2.1.vsix." | `<lệnh> --list-extensions` có `claude-nguon.claude-nguon`. Báo người: "Ctrl+Shift+P → Developer: Reload Window; nút Claude: Tài khoản hiện ở thanh trạng thái dưới cùng." |
 | A6 | Báo cách dùng | Không chạy lệnh đổi nguồn thay người | Báo người: "Muốn chạy bằng API: bấm nút Claude ở thanh trạng thái → Chuyển nguồn và tải lại. Không có IDE thì `claude-nguon api`, rồi tải lại cửa sổ (IDE: Developer: Reload Window; terminal: thoát rồi `claude --resume`). Về tài khoản: `claude-nguon tk`." |
 
 ## Phần B: mcp-trinh-duyet (trình duyệt khi chạy bằng API)

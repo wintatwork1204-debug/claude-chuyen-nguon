@@ -10,6 +10,8 @@ Bộ này gồm ba phần:
 
 ## Cài nhanh: nhờ Claude cài
 
+> **Máy Windows**: đọc [WINDOWS.md](WINDOWS.md) trước (cài Git for Windows, Python, lệnh clone cho PowerShell, lỗi hay gặp).
+
 1. Cài trước: Claude Code, Python 3.9+, Node 20.3+, Google Chrome, git, và IDE (VS Code, Antigravity hoặc Cursor) nếu muốn có nút bấm.
 2. Tải repo về một chỗ cố định (cấu hình trỏ vào đường dẫn này, về sau không dời):
    ```
