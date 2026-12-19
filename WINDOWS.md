@@ -4,33 +4,30 @@
 
 Bản Windows mới thử bằng test giả lập trên Linux, chưa chạy trên máy Windows thật. Bước nào lỗi thì Claude dừng và báo nguyên văn dòng lỗi.
 
-## 1. Cài trước (người tự làm, một lần)
+## 1. Người chỉ cần làm 3 việc
 
-Mở PowerShell rồi chạy từng dòng (hoặc tải từ trang chủ):
+Mở PowerShell, chạy lần lượt:
 
 ```
 winget install --id Git.Git -e
-winget install --id Python.Python.3.12 -e
-winget install --id OpenJS.NodeJS.LTS -e
-winget install --id Google.Chrome -e
+irm https://claude.ai/install.ps1 | iex
 ```
 
-- **Git for Windows là bắt buộc**: Claude Code trên Windows chạy lệnh qua Git Bash.
-- **Python**: nếu cài bằng file tải về thì tích ô "Add python.exe to PATH". Trên Windows gõ `python`, không phải `python3`.
-- **Claude Code**: cài bản native theo hướng dẫn chính thức (PowerShell: `irm https://claude.ai/install.ps1 | iex`). Nên dùng bản native thay bản npm: bản npm chỉ có `claude.cmd`, lệnh `cai` của trinh-duyet gọi `claude` trực tiếp có thể báo không thấy.
-- **IDE** (nếu muốn nút bấm): VS Code, Antigravity hoặc Cursor. Khi cài VS Code, tích "Add to PATH".
-
-Cài xong thì **đóng hẳn và mở lại** PowerShell, IDE để nhận PATH mới.
-
-## 2. Tải repo
+Đóng PowerShell, mở lại, rồi tải repo:
 
 ```
 git clone https://github.com/wintatwork1204-debug/claude-chuyen-nguon.git $env:USERPROFILE\claude-chuyen-nguon
+cd $env:USERPROFILE\claude-chuyen-nguon
+claude
 ```
 
-Để repo ở thư mục người dùng như trên. Không đặt trong OneDrive hoặc thư mục đồng bộ: cấu hình trỏ thẳng vào đường dẫn này.
+Trong Claude Code, nói: **"cài repo này theo CAI-DAT-CHO-CLAUDE.md"**. Claude tự cài Python, Node, Chrome và phần còn lại (bước A0 trong CAI-DAT-CHO-CLAUDE.md).
 
-## 3. Khác biệt khi Claude cài (CAI-DAT-CHO-CLAUDE.md)
+- Git for Windows là bắt buộc: Claude Code trên Windows chạy lệnh qua Git Bash, và cần git để tải repo.
+- Dùng Claude Code bản native (lệnh `irm` ở trên), không cài qua npm: bản npm chỉ có `claude.cmd`, lệnh `cai` của trinh-duyet gọi `claude` trực tiếp có thể báo không thấy.
+- Khi Windows hiện hộp hỏi quyền quản trị (UAC) trong lúc Claude cài thì người bấm Yes.
+
+## 2. Khác biệt khi Claude cài (CAI-DAT-CHO-CLAUDE.md)
 
 | Bước | Trên Windows |
 |---|---|
@@ -43,12 +40,12 @@ git clone https://github.com/wintatwork1204-debug/claude-chuyen-nguon.git $env:U
 | B bước 6 (`ma-tien-ich`) | Chạy trong **PowerShell hoặc Windows Terminal**, không chạy trong Git Bash (cửa sổ mintty không giấu chữ khi dán được). |
 | B bước 8 | `copy key.env.example $env:USERPROFILE\.mcp-trinh-duyet\key.env` |
 
-## 4. Dùng
+## 3. Dùng
 
 - Nút **Claude: Tài khoản / Claude: API** ở thanh trạng thái IDE: bấm → "Chuyển nguồn và tải lại".
 - Hoặc `claude-nguon api` / `claude-nguon tk` trong PowerShell, rồi Ctrl+Shift+P → Developer: Reload Window.
 
-## 5. Lỗi hay gặp trên Windows
+## 4. Lỗi hay gặp trên Windows
 
 | Hiện tượng | Cách xử lý |
 |---|---|

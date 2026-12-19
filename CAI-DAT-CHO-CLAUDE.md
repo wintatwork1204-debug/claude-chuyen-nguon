@@ -7,12 +7,13 @@ Luật trong lúc cài:
 - Không sửa `~/.claude/settings.json` bằng tay. Chỉ lệnh `claude-nguon` và lệnh `cai` của trinh-duyet được ghi file này.
 - Lệnh nào báo lỗi thì dừng, báo nguyên văn dòng lỗi cho người dùng, không tự đổi cách cài.
 - Chưa chuyển sang API cho tới bước A6. Cài lúc đang dùng tài khoản claude.ai.
-- **Máy Windows**: đọc [WINDOWS.md](WINDOWS.md) trước. Mọi lệnh `python3` dưới đây thay bằng `python`; bước nào khác thì làm theo bảng trong WINDOWS.md mục 3.
+- **Máy Windows**: đọc [WINDOWS.md](WINDOWS.md) trước. Mọi lệnh `python3` dưới đây thay bằng `python`; bước nào khác thì làm theo bảng trong WINDOWS.md mục 2. Làm bước A0 trước A1.
 
 ## Phần A: claude-nguon (chuyển nguồn)
 
 | Bước | Việc | Lệnh | Đạt khi |
 |---|---|---|---|
+| A0 (chỉ Windows) | Cài phần mềm còn thiếu | Kiểm từng cái: `python --version`, `node -v`, `Test-Path "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"` (chạy qua `powershell -NoProfile -Command`), và IDE: `code --version` hoặc `antigravity --version` hoặc `cursor --version`. Báo người danh sách thiếu sẽ cài, rồi cài từng cái còn thiếu bằng `winget install --id <ID> -e --silent --accept-package-agreements --accept-source-agreements`. ID: `Python.Python.3.12`, `OpenJS.NodeJS.LTS`, `Google.Chrome`; IDE chỉ cài khi chưa có IDE nào, dùng `Microsoft.VisualStudioCode`. Windows hỏi quyền quản trị thì nhắc người bấm Yes. Có cài thêm gì thì **DỪNG**: "Đóng Claude Code và PowerShell, mở lại trong thư mục repo, rồi nói: cài tiếp repo này theo CAI-DAT-CHO-CLAUDE.md" (để nhận PATH mới) | Mở lại, mọi lệnh kiểm của A0 đều chạy được. Gõ `python` mà mở Microsoft Store thì xem WINDOWS.md mục 4 |
 | A1 | Kiểm máy | `python3 --version` (Windows: `python --version`), `claude --version` | Python từ 3.9, có Claude Code |
 | A2 | Đặt lệnh và tạo file key mẫu | `python3 claude-nguon/claude_nguon.py cai` (Windows: `python claude-nguon/claude_nguon.py cai`) | In "Đã đặt lệnh"; có file `~/.claude/secrets/claude-cong-ty.env`. Nếu báo `~/.local/bin` chưa có trong PATH thì thêm dòng nó in ra vào `~/.bashrc` (hoặc `~/.zshrc`); Windows: chạy dòng PowerShell nó in ra, rồi mở lại terminal và IDE |
 | A3 | Điền key | **DỪNG**: "Mở file ~/.claude/secrets/claude-cong-ty.env, điền ANTHROPIC_API_KEY (key của riêng bạn) và ANTHROPIC_BASE_URL (địa chỉ cổng API; dùng thẳng Anthropic thì để trống), lưu lại rồi báo xong." | Người báo xong |
